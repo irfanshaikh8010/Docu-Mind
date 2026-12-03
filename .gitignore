@@ -1,0 +1,13 @@
+﻿.env
+.env.*
+!.env.example
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+azure_rag/
+.DS_Store
+Thumbs.db

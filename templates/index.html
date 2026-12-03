@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="An AI-powered document intelligence platform that helps users upload, process, search, and interact with their documents using Retrieval-Augmented Generation (RAG).">
+<meta name="theme-color" content="#0B1120">
+<title>DocuMind - Your Documents. One Intelligent Mind.</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Primary navigation">
+    <a class="brand" href="#top" aria-label="DocuMind dashboard">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v14H6.5A2.5 2.5 0 0 0 4 20.5v-14Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/><path d="M8 8h8M8 12h6"/></svg>
+      </span>
+      <span>DocuMind</span>
+    </a>
+
+    <nav class="sidebar-nav">
+      <p class="nav-label">Workspace</p>
+      <a class="nav-item active" href="#top">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-item" href="#upload">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+        <span>Add Documents</span>
+      </a>
+      <a class="nav-item" href="#chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"/><path d="M8 9h8M8 13h5"/></svg>
+        <span>Ask AI</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="status-dot" aria-hidden="true"></span>
+      <div>
+        <strong>System ready</strong>
+        <small>DocuMind workspace</small>
+      </div>
+    </div>
+  </aside>
+
+  <main class="dashboard" id="top">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">Document intelligence</p>
+        <h1>Welcome to DocuMind</h1>
+        <p class="sub">Your Documents. One Intelligent Mind.</p>
+        <p class="sub">Upload, process, search, and interact with your documents using AI-powered document intelligence.</p>
+      </div>
+      <div class="header-status" title="Application health">
+        <span class="status-dot"></span>
+        <span>Workspace online</span>
+      </div>
+    </header>
+
+    <div class="content-grid">
+      <section class="card upload-card" id="upload" aria-labelledby="upload-title">
+        <div class="card-heading">
+          <div class="heading-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+          </div>
+          <div>
+            <p class="section-kicker">Source documents</p>
+            <h2 id="upload-title">Add documents</h2>
+          </div>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept="application/pdf" multiple>
+          <span class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 15h8M8 18h5"/></svg>
+          </span>
+          <strong>Drop PDF files here</strong>
+          <p>or <span class="accent">browse your computer</span></p>
+          <small>Multiple PDF files supported</small>
+        </div>
+
+        <div id="fileList" aria-live="polite"></div>
+        <button id="ingestBtn" class="primary-button" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+          <span>Ingest into DocuMind</span>
+        </button>
+        <div class="status" id="ingestStatus" aria-live="polite"></div>
+      </section>
+
+      <section class="card chat-card" id="chat" aria-labelledby="chat-title">
+        <div class="card-heading chat-heading">
+          <div class="heading-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"/><path d="M8 9h8M8 13h5"/></svg>
+          </div>
+          <div>
+            <p class="section-kicker">Knowledge assistant</p>
+            <h2 id="chat-title">Ask DocuMind</h2>
+          </div>
+        </div>
+
+        <div id="chatLog" class="chat-log" aria-live="polite">
+          <div class="empty-state" id="emptyState">
+            <span class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.64 5.64l2.12 2.12M16.24 16.24l2.12 2.12M18.36 5.64l-2.12 2.12M7.76 16.24l-2.12 2.12"/><circle cx="12" cy="12" r="4"/></svg>
+            </span>
+            <div>
+              <strong>Start a conversation</strong>
+              <p>Ingest a document, then ask a question about its contents.</p>
+            </div>
+          </div>
+        </div>
+
+        <form id="askForm" class="ask-form">
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input type="text" id="questionInput" placeholder="Ask a question about your documents..." autocomplete="off">
+          </div>
+          <button type="submit" id="askBtn" class="ask-button">
+            <span>Ask</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-4 14-3-6-7-1Z"/><path d="m12 13 7-8"/></svg>
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+  const dropzone = document.getElementById('dropzone');
+  const fileInput = document.getElementById('fileInput');
+  const fileListEl = document.getElementById('fileList');
+  const ingestBtn = document.getElementById('ingestBtn');
+  const ingestStatus = document.getElementById('ingestStatus');
+  const chatLog = document.getElementById('chatLog');
+  const emptyState = document.getElementById('emptyState');
+  const askForm = document.getElementById('askForm');
+  const questionInput = document.getElementById('questionInput');
+  const askBtn = document.getElementById('askBtn');
+
+  let selectedFiles = [];
+
+  dropzone.addEventListener('click', () => fileInput.click());
+  dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('dragover');
+    handleFiles(e.dataTransfer.files);
+  });
+  fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+  function handleFiles(fileListObj) {
+    selectedFiles = Array.from(fileListObj).filter(f => f.name.toLowerCase().endsWith('.pdf'));
+    fileListEl.innerHTML = selectedFiles.map(f => `<div>${f.name}</div>`).join('');
+    ingestBtn.disabled = selectedFiles.length === 0;
+  }
+
+  ingestBtn.addEventListener('click', async () => {
+    if (selectedFiles.length === 0) return;
+    ingestBtn.disabled = true;
+    ingestStatus.className = 'status pending';
+    ingestStatus.textContent = 'Reading, chunking, and embedding document(s)... this can take a minute.';
+
+    const formData = new FormData();
+    selectedFiles.forEach(f => formData.append('files', f));
+
+    try {
+      const res = await fetch('/api/ingest', { method: 'POST', body: formData });
+      const data = await readResponse(res);
+      if (!res.ok) throw new Error(data.detail || 'Ingestion failed');
+      ingestStatus.className = 'status ok';
+      ingestStatus.textContent = `Indexed ${data.chunks_indexed} chunk(s) from ${data.files.join(', ')}.`;
+    } catch (err) {
+      ingestStatus.className = 'status err';
+      ingestStatus.textContent = 'Error: ' + err.message;
+    } finally {
+      ingestBtn.disabled = false;
+    }
+  });
+
+  askForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const question = questionInput.value.trim();
+    if (!question) return;
+
+    if (emptyState) emptyState.remove();
+
+    addTurn('question', question);
+    questionInput.value = '';
+    askBtn.disabled = true;
+
+    const pendingId = addTurn('answer', 'Thinking...');
+
+    try {
+      const res = await fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question })
+      });
+      const data = await readResponse(res);
+      if (!res.ok) throw new Error(data.detail || 'Request failed');
+
+      updateAnswer(pendingId, data.answer, data.sources);
+    } catch (err) {
+      updateAnswer(pendingId, 'Error: ' + err.message, []);
+    } finally {
+      askBtn.disabled = false;
+    }
+  });
+
+  let turnCounter = 0;
+  function addTurn(role, text) {
+    const id = 'turn-' + (turnCounter++);
+    const div = document.createElement('div');
+    div.className = 'turn ' + role;
+    div.id = id;
+    div.innerHTML = `<div class="role">${role === 'question' ? 'You asked' : 'DocuMind answers'}</div><div class="content">${escapeHtml(text)}</div>`;
+    chatLog.appendChild(div);
+    window.scrollTo(0, document.body.scrollHeight);
+    return id;
+  }
+
+  function updateAnswer(id, text, sources) {
+    const el = document.getElementById(id);
+    const contentEl = el.querySelector('.content');
+    contentEl.textContent = text;
+
+    if (sources && sources.length > 0) {
+      const sourcesDiv = document.createElement('div');
+      sourcesDiv.className = 'sources';
+      sourcesDiv.innerHTML = sources.map(s =>
+        `<span class="source-badge"><b>${escapeHtml(s.source)}</b> p.${s.page} &middot; ${(s.score * 100).toFixed(0)}%</span>`
+      ).join('');
+      el.appendChild(sourcesDiv);
+    }
+    window.scrollTo(0, document.body.scrollHeight);
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  async function readResponse(res) {
+    const text = await res.text();
+    if (!text) return {};
+
+    try {
+      return JSON.parse(text);
+    } catch (_) {
+      throw new Error(res.status === 500
+        ? 'The server encountered an internal error.'
+        : text);
+    }
+  }
+</script>
+</body>
+</html>
