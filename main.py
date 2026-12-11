@@ -97,3 +97,8 @@ def ask(payload: AskRequest):
 
     result = rag_pipeline.ask(payload.question, top_k=payload.top_k)
     return result
+
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
